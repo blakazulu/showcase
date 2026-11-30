@@ -117,6 +117,12 @@ const FONTS_URL =
 const isDate = (f) => /\d{4}/.test(f) && f.length < 20;
 const DOT = '<span class="dot"> | </span>';
 
+// Bare domains in bullet/paragraph text ("songhunt.ai", "x.netlify.app/path") become
+// clickable links; <bdi> keeps each one left-to-right inside a Hebrew line.
+const URL_RE = /(?<![A-Za-z0-9.@\/])((?:[a-z0-9][a-z0-9-]*\.)+(?:ai|app|online|com|io|net|org|dev|co\.il)(?:\/[A-Za-z0-9._~\/-]*[A-Za-z0-9\/])?)(?![A-Za-z0-9-])/g;
+const linkify = (text) =>
+  esc(text).replace(URL_RE, (m) => `<bdi><a class="inline-link" href="https://${m}">${m}</a></bdi>`);
+
 function renderSection(section) {
   const projects = /Projects|פרויקטים/.test(section.heading);
   const skills = /Skills|מיומנויות/.test(section.heading);
@@ -136,7 +142,7 @@ function renderSection(section) {
         const [name, tech, result] = f;
         h += `<div class="entry proj"><div class="row"><span class="primary">${esc(name)}</span>${
           result ? `<span class="meta">${esc(result)}</span>` : ""
-        }</div>${tech ? `<div class="tech">${esc(tech)}</div>` : ""}</div>`;
+        }</div>${tech ? `<div class="tech">${linkify(tech)}</div>` : ""}</div>`;
       } else {
         const date = f.length > 1 && isDate(f[f.length - 1]) ? f.pop() : "";
         const [first, ...rest] = f;
@@ -152,7 +158,7 @@ function renderSection(section) {
         h += '<ul class="bullets">';
         open = true;
       }
-      h += `<li>${esc(b.text)}</li>`;
+      h += `<li>${linkify(b.text)}</li>`;
     } else if (b.type === "para") {
       close();
       const c = b.text.indexOf(":");
@@ -160,7 +166,7 @@ function renderSection(section) {
         // <bdi> isolates an English label ("Front-End") inside a Hebrew line so its colon stays put
         h += `<p class="para skill"><span class="label"><bdi>${esc(b.text.slice(0, c))}</bdi>:</span> ${esc(b.text.slice(c + 1).trim())}</p>`;
       } else {
-        h += `<p class="para">${esc(b.text)}</p>`;
+        h += `<p class="para">${linkify(b.text)}</p>`;
       }
     }
   }

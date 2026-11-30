@@ -17,7 +17,7 @@ ul.bullets { margin: 2pt 0 3pt; padding-inline-start: 13pt; }
 ul.bullets li { margin: 0 0 2pt; padding-inline-start: 2pt; }
 p.para { margin: 0 0 2pt; }
 .entry, .section-heading, li { break-inside: avoid; }
-.section-heading { break-after: avoid; }
+.section-heading, .entry { break-after: avoid; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 :root { --ink:#111827; --muted:#6b7280; --accent:#0f766e; --rule:#e5e7eb; }
 html { font-family: "Inter","Heebo","Segoe UI",Arial,sans-serif; font-size: 9.3pt; line-height: 1.45; color: var(--ink); }
@@ -45,3 +45,5 @@ ul.bullets { list-style: none; padding-inline-start: 10pt; }
 ul.bullets li { position: relative; }
 ul.bullets li::before { content: ""; position: absolute; inset-inline-start: -9pt; top: 5.5pt; width: 3.5pt; height: 3.5pt; border-radius: 50%; background: var(--accent); }
 .skill .label { font-weight: 600; }
+
+.inline-link { color: var(--accent); text-decoration: none; white-space: nowrap; }

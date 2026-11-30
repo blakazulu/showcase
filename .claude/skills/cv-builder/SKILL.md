@@ -34,6 +34,7 @@ So even a stray smart quote pasted into a source file cannot reach the final DOC
 
 ## Content preferences (Liraz - always apply)
 
+- **Never mention "Lumi Kid"** on any CV, cover letter or LinkedIn text. It is not ready: its AI is not built yet, so it cannot be presented as a working product.
 - **Never mention the "Az Ma Kore" project** on any CV or cover letter. Do not use it
   as a project entry or example, in any language.
 - **MyPart AngularJS bullet:** phrase the migration as "Migrated production systems from

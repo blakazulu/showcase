@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- CV builder: bare domains in CV text (for example `songhunt.ai`) become clickable links in the exported PDF.
+- CV builder: project entries stay with their heading across page breaks.
+- CV builder: "Lumi Kid" is excluded from CVs, cover letters and LinkedIn text.
+
 ## [1.0.0] - 2026-10-05
 
 ### Added
