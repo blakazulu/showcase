@@ -1,0 +1,55 @@
+.shell {
+  position: relative;
+  padding: 6px;
+  border-radius: var(--r-shell);
+  background: var(--shell);
+  border: 1px solid var(--border);
+  transition:
+    border-color 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+  --mx: 50%;
+  --my: 0%;
+}
+
+.glow {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    rgba(29, 78, 216, 0.14),
+    rgba(29, 78, 216, 0.03) 48%,
+    transparent 72%
+  );
+}
+
+.core {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: var(--r-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 220ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shell:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-2px);
+  }
+
+  .shell:hover .core {
+    box-shadow: var(--shadow-md);
+  }
+
+  .shell:hover .glow {
+    opacity: 1;
+  }
+}
